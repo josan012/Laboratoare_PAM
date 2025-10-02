@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'dish.dart';
+import 'services/mock_data.dart';
 
 class DishesSlider extends StatefulWidget {
   const DishesSlider({super.key});
@@ -32,6 +33,7 @@ class _DishesSliderState extends State<DishesSlider> {
       });
     } catch (e) {
       setState(() {
+        recipes = MockDataService.getRecipes();
         isLoading = false;
       });
     }
@@ -50,7 +52,7 @@ class _DishesSliderState extends State<DishesSlider> {
     return SizedBox(
       height: 320,
       child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 50),
+        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 50),
         scrollDirection: Axis.horizontal,
         itemCount: recipes.length,
         separatorBuilder: (context, index) => const SizedBox(width: 16),

@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:recipes_app/header.dart';
-import 'package:recipes_app/recipe.dart';
+import 'package:recipes_app/recipes_slider.dart';
 import 'package:recipes_app/searchbar.dart';
 import 'package:recipes_app/categories.dart';
 import 'package:recipes_app/slider.dart';
-import 'package:recipes_app/dish.dart';
 
-import 'package:flutter/services.dart' show rootBundle;
-import 'dart:convert';
 
 void main() {
   runApp(const MyApp());
@@ -35,31 +32,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  List<Map<String, dynamic>> recipes = [];
-  List<Map<String, dynamic>> newRecipes = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _loadJsonData();
-  }
-
-  Future<void> _loadJsonData() async {
-    final String recipesJson = await rootBundle.loadString(
-      'assets/data/recipes.json',
-    );
-    final List<dynamic> recipesData = jsonDecode(recipesJson);
-    final String newRecipesJson = await rootBundle.loadString(
-      'assets/data/new-recipes.json',
-    );
-    final List<dynamic> newRecipesData = jsonDecode(newRecipesJson);
-
-    setState(() {
-      recipes = recipesData.cast<Map<String, dynamic>>();
-      newRecipes = newRecipesData.cast<Map<String, dynamic>>();
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -81,7 +53,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 //   rating: 4.3,
                 //   time: 20,
                 // ),
-                DishesSlider()
+                DishesSlider(),
+                NewRecipesSlider(),
                 // Recipe(
                 //   name: "James",
                 //   imageUrl: "assets/images/james.jpg",

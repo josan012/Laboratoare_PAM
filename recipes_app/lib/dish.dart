@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Dish extends StatelessWidget {
+class Dish extends StatefulWidget {
   final String name;
   final String imageUrl;
   final int time;
@@ -13,6 +13,13 @@ class Dish extends StatelessWidget {
     required this.time,
     required this.rating,
   });
+
+  @override
+  State<Dish> createState() => _DishState();
+}
+
+class _DishState extends State<Dish> {
+  bool _bookmarked = false;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +51,7 @@ class Dish extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          name,
+                          widget.name,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 16,
@@ -73,7 +80,7 @@ class Dish extends StatelessWidget {
                           ),
                           SizedBox(height: 2),
                           Text(
-                            '$time Mins',
+                            '${widget.time} Mins',
                             style: TextStyle(
                               fontSize: 18,
                               color: Color(0xFF484848),
@@ -84,18 +91,24 @@ class Dish extends StatelessWidget {
                         ],
                       ),
                       Spacer(),
-                      Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Image.asset(
-                          'assets/icons/bookmark.png',
-                          width: 16,
-                          height: 16,
-                          color: Color(0xFF129575),
+                      GestureDetector(
+                        onTap: () => setState(() => _bookmarked = !_bookmarked),
+                        child: Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: Image.asset(
+                              _bookmarked
+                                  ? 'assets/icons/bookmark.png'
+                                  : 'assets/icons/bookmark-grey.png',
+                              width: 16,
+                              height: 16,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -109,7 +122,7 @@ class Dish extends StatelessWidget {
           top: -50,
           child: ClipOval(
             child: Image.asset(
-              imageUrl,
+              widget.imageUrl,
               height: 100,
               width: 100,
               fit: BoxFit.cover,
@@ -130,7 +143,7 @@ class Dish extends StatelessWidget {
                 Icon(Icons.star, color: Color(0xFFFFAD30), size: 14),
                 SizedBox(width: 4),
                 Text(
-                  rating.toString(),
+                  widget.rating.toString(),
                   style: TextStyle(fontSize: 14, color: Colors.black87),
                 ),
               ],
