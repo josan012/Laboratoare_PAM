@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'dish.dart';
-import 'services/mock_data.dart';
+import '../services/mock_data.dart';
 
 class DishesSlider extends StatefulWidget {
   const DishesSlider({super.key});

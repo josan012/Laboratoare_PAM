@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:recipes_app/recipe.dart';
+import 'package:recipes_app/widgets/recipe.dart';
 import 'package:recipes_app/services/mock_data.dart';
 
 class NewRecipesSlider extends StatefulWidget {

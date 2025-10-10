@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:recipes_app/header.dart';
-import 'package:recipes_app/recipes_slider.dart';
-import 'package:recipes_app/searchbar.dart';
-import 'package:recipes_app/categories.dart';
-import 'package:recipes_app/slider.dart';
+import 'package:recipes_app/widgets/header.dart';
+import 'package:recipes_app/widgets/recipes_slider.dart';
+import 'package:recipes_app/widgets/searchbar.dart';
+import 'package:recipes_app/widgets/categories.dart';
+import 'package:recipes_app/widgets/slider.dart';
 
 
 void main() {
@@ -47,22 +47,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 SearchAndFilterBar(),
                 CategoryFilterBar(),
                 SizedBox(height: 40.0),
-                // Dish(
-                //   name: "Carlos",
-                //   imageUrl: "assets/images/miquel.png",
-                //   rating: 4.3,
-                //   time: 20,
-                // ),
                 DishesSlider(),
                 NewRecipesSlider(),
-                // Recipe(
-                //   name: "James",
-                //   imageUrl: "assets/images/james.jpg",
-                //   authorPicture: "assets/images/pilaf.png",
-                //   authorFullname: "James James",
-                //   rating: 5.0,
-                //   time: 20,
-                // ),
               ],
             ),
           ),

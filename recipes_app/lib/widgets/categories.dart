@@ -28,7 +28,7 @@ class _CategoryFilterBarState extends State<CategoryFilterBar> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 40,
       child: ListView.separated(
         padding: EdgeInsets.only(left: 30.0, right: 8.0),
         scrollDirection: Axis.horizontal,
@@ -36,7 +36,7 @@ class _CategoryFilterBarState extends State<CategoryFilterBar> {
         itemBuilder: (context, index) {
           final category = categories[index];
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8.0),
+            padding: EdgeInsets.symmetric(horizontal: 0.0),
             child: ElevatedButton(
               onPressed: () {
                 setState(() {
@@ -53,7 +53,7 @@ class _CategoryFilterBarState extends State<CategoryFilterBar> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
-                padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                padding: EdgeInsets.symmetric(horizontal: 25.0, vertical: 5.0),
               ),
               child: Text(
                 category,
