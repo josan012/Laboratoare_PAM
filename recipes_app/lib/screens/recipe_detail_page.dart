@@ -162,11 +162,14 @@ class RecipeDetailPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 12),
-                Text(
-                  '(13k Reviews)',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF9E9E9E),
+                Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    '(13k Reviews)',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF9E9E9E),
+                    ),
                   ),
                 ),
               ],
@@ -290,13 +293,17 @@ class RecipeDetailPage extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.all(6),
                       child: Image.asset(
                         ingredient['icon']!,
-                        width: 44,
-                        height: 44,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(width: 16),

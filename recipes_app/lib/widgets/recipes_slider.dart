@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:recipes_app/widgets/recipe.dart';
 import 'package:recipes_app/services/mock_data.dart';
+import 'package:recipes_app/screens/recipe_detail_page.dart';
 
 class NewRecipesSlider extends StatefulWidget {
   const NewRecipesSlider({super.key});
@@ -67,6 +68,13 @@ class _NewRecipesSliderState extends State<NewRecipesSlider> {
                 authorFullname: recipeData['authorFullname'] ?? 'Unknown',
                 rating: (recipeData['rating'] ?? 0.0).toDouble(),
                 time: recipeData['time'] ?? 0,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const RecipeDetailPage(),
+                    ),
+                  );
+                },
               );
             },
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'dish.dart';
+import '../screens/recipe_detail_page.dart';
 import '../services/mock_data.dart';
 
 class DishesSlider extends StatefulWidget {
@@ -63,6 +64,13 @@ class _DishesSliderState extends State<DishesSlider> {
             imageUrl: recipe['imageUrl'] ?? recipe['image'] ?? '',
             time: recipe['time'] ?? 0,
             rating: (recipe['rating'] ?? 0.0).toDouble(),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const RecipeDetailPage(),
+                ),
+              );
+            },
           );
         },
       ),
