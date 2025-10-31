@@ -20,6 +20,28 @@ class RecipeCard extends StatelessWidget {
   final String timeLabel;
   final VoidCallback? onTap;
 
+  Widget _buildRatingStars() {
+    return Row(
+      children: List.generate(5, (index) {
+        final starPosition = index + 1;
+        final icon = rating >= starPosition
+            ? Icons.star
+            : rating >= starPosition - 0.5
+                ? Icons.star_half
+                : Icons.star_border;
+
+        return Padding(
+          padding: EdgeInsets.only(right: index == 4 ? 0 : 2),
+          child: Icon(
+            icon,
+            color: const Color(0xFFFFAD30),
+            size: 16,
+          ),
+        );
+      }),
+    );
+  }
+
   String _truncateName(String value) {
     final words = value.split(' ');
     if (words.length > 3) {
@@ -66,23 +88,7 @@ class RecipeCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.star,
-                            color: Color(0xFFFFAD30),
-                            size: 16,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            rating.toStringAsFixed(1),
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+                      _buildRatingStars(),
                       const SizedBox(height: 4),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
